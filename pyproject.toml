@@ -1,0 +1,36 @@
+[project]
+name = "quickdraw-line-icon-lora"
+version = "0.1.0"
+description = "Reproducible Stable Diffusion LoRA for hand-drawn line icons"
+requires-python = ">=3.10,<3.14"
+dependencies = [
+  "accelerate>=1.0,<2",
+  "datasets>=2.19.1",
+  "diffusers>=0.32,<1",
+  "fsspec[http]>=2023.1.0,<=2026.6.0",
+  "ftfy",
+  "gradio>=5,<6",
+  "huggingface-hub>=0.34,<1.0",
+  "Jinja2",
+  "numpy>=1.26",
+  "peft>=0.17.0",
+  "Pillow>=10,<12",
+  "tensorboard",
+  "safetensors>=0.4",
+  "torch>=2.4",
+  "torchvision",
+  "transformers>=4.45,<5"
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[project.scripts]
+quickdraw-lora = "quickdraw_lora.cli:main"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100

@@ -1,0 +1,32 @@
+{
+  "status": "verified_single_reviewer",
+  "dataset": {
+    "image_count": 4800,
+    "split_counts": {
+      "train": 3844,
+      "val": 472,
+      "test": 484
+    },
+    "train_manifest_sha256": "8c751956735e172223353fe05283d45d8c24601d91baec2f060660ccc614a656",
+    "source": "Google QuickDraw Dataset (CC BY 4.0)"
+  },
+  "training": {
+    "base_model": "runwayml/stable-diffusion-v1-5",
+    "adapter_rank": 16,
+    "optimization_steps": 4000,
+    "seed": 42
+  },
+  "evaluation": {
+    "protocol": "Blinded manual base-versus-LoRA comparison; the same seed was used within each pair.",
+    "reviewer_count": 1,
+    "prompt_count": 24,
+    "lora_strength": 0.6,
+    "style_lora_wins": 18,
+    "style_win_rate": 0.75,
+    "prompt_adherence_lora_wins": 11,
+    "prompt_adherence_win_rate": 0.4583,
+    "artifact_free_lora_wins": 11,
+    "artifact_free_win_rate": 0.4583
+  },
+  "notes": "LoRA preference is strong for the intended hand-drawn style, but it did not improve prompt adherence or artifact freedom in this single-reviewer comparison. Scores were finalized before revealing the A/B mapping."
+}
